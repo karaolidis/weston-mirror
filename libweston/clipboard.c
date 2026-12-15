@@ -258,6 +258,10 @@ clipboard_set_selection(struct wl_listener *listener, void *data)
 
 	clipboard->source = NULL;
 
+	/* The owner keeps the data, so don't fetch it. */
+	if (source->no_clipboard_cache)
+		return;
+
 	mime_types = source->mime_types.data;
 
 	if (!mime_types || pipe2(p, O_CLOEXEC) == -1)
