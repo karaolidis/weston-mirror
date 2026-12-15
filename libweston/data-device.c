@@ -1146,8 +1146,9 @@ weston_seat_set_selection(struct weston_seat *seat,
 		return;
 
 	if (seat->selection_data_source) {
-		seat->selection_data_source->cancel(seat->selection_data_source);
+		/* cancel() may destroy the source. */
 		wl_list_remove(&seat->selection_data_source_listener.link);
+		seat->selection_data_source->cancel(seat->selection_data_source);
 		seat->selection_data_source = NULL;
 	}
 
