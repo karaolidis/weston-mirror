@@ -1279,6 +1279,7 @@ create_data_source(struct wl_client *client,
 	source->current_dnd_action = WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE;
 	source->compositor_action = WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE;
 	source->set_selection = false;
+	source->owner_keeps_data = false;
 
 	wl_array_init(&source->mime_types);
 

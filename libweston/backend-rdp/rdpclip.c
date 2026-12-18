@@ -1553,6 +1553,7 @@ clipboard_client_format_list(CliprdrServerContext *context, const CLIPRDR_FORMAT
 	source->refcount = 1; /* decremented when another source is selected. */
 	source->data_source_fd = -1;
 	source->format_index = -1;
+	source->base.owner_keeps_data = true;
 
 	for (uint32_t i = 0; i < formatList->numFormats; i++) {
 		CLIPRDR_FORMAT *format = &formatList->formats[i];
