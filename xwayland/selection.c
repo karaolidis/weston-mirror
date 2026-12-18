@@ -185,8 +185,17 @@ data_source_send(struct weston_data_source *base,
 }
 
 static void
-data_source_cancel(struct weston_data_source *source)
+data_source_cancel(struct weston_data_source *base)
 {
+	struct x11_data_source *source = (struct x11_data_source *) base;
+	char **mime_type;
+
+	wl_signal_emit(&source->base.destroy_signal, &source->base);
+
+	wl_array_for_each(mime_type, &source->base.mime_types)
+		free(*mime_type);
+	wl_array_release(&source->base.mime_types);
+	free(source);
 }
 
 static void
